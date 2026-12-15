@@ -1,5 +1,24 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { doctorPath, searchDoctors } from "../../lib/api";
+
+// Se renderiza bajo demanda y queda en caché (ISR): la sección de intensivistas sale del API.
+// El webhook /api/revalidate regenera esta página con cualquier cambio de médico.
+export const prerender = false;
+
+// Médicos de Medicina Crítica (ID 39 en el catálogo del administrador).
+// Si el API no responde se lanza el error (página 500) y Vercel sigue sirviendo la versión en caché.
+const intensivistas = await searchDoctors({ especialidad_id: 39, per_page: 12 });
+
+const toTitleCase = (str: string) => {
+  if (!str) return '';
+  const minors = ['y', 'de', 'del', 'el', 'la', 'los', 'las', 'en'];
+  return str.toLowerCase().split(' ').map((word, index) =>
+    index > 0 && minors.includes(word) ? word : word.charAt(0).toUpperCase() + word.slice(1)
+  ).join(' ');
+};
+
+const doctorFallback = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23f1f5f9' width='100' height='100'/><path fill='%23cbd5e1' d='M50 50c11.046 0 20-8.954 20-20s-8.954-20-20-20-20 8.954-20 20 8.954 20 20 20zm0 10c-13.314 0-40 6.671-40 20v10h80V80c0-13.329-26.686-20-40-20z'/></svg>";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -58,7 +77,7 @@ const jsonLd = {
 ---
 
 <Layout
-  title="Unidad de Cuidados Intensivos en Monterrey | UCI 24/7"
+  title="Terapia Intensiva en Monterrey | Unidad de Cuidados Intensivos (UCI) 24/7"
   description="Atención médica crítica 24/7. Nuestra Terapia Intensiva cuenta con médicos intensivistas permanentes y tecnología de soporte vital avanzado."
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
@@ -85,7 +104,7 @@ const jsonLd = {
         <i class="ph ph-heartbeat text-lg"></i> Máxima Capacidad Resolutiva
       </span>
       <h1 class="text-4xl md:text-5xl lg:text-7xl font-black text-white mb-6 leading-tight tracking-tight drop-shadow-xl max-w-5xl">
-        Unidad de Cuidados Intensivos 24/7 en Monterrey
+        Terapia Intensiva y Cuidados Intensivos 24/7 en Monterrey
       </h1>
       <p class="text-xl md:text-2xl text-blue-100 mb-10 max-w-3xl leading-relaxed font-light">
         Atención médica especializada y monitoreo continuo para pacientes en estado crítico, con tecnología avanzada disponible ininterrumpidamente las 24 horas.
@@ -351,6 +370,33 @@ const jsonLd = {
 
     </div>
   </section>
+
+  <!-- Médicos intensivistas (Medicina Crítica, desde el API) -->
+  {intensivistas.length > 0 && (
+    <section class="py-24 bg-white relative border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 max-w-3xl mx-auto">
+          <h2 class="text-3xl md:text-5xl font-black text-[#004b87] mb-6">Nuestros Médicos Intensivistas</h2>
+          <p class="text-lg text-slate-600">Especialistas en Medicina Crítica a cargo de la Terapia Intensiva, con guardia permanente las 24 horas.</p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-8">
+          {intensivistas.map((doc: any) => (
+            <a href={doctorPath(doc)} class="w-full sm:w-80 bg-white rounded-3xl p-8 border border-slate-100 shadow-lg text-center block hover:shadow-2xl hover:-translate-y-1 transition-all">
+              <div class="w-32 h-32 mx-auto rounded-full bg-slate-100 overflow-hidden mb-6 border-4 border-white shadow-lg">
+                <img src={doc.foto || doctorFallback} alt={toTitleCase(doc.nombre)} loading="lazy" class="w-full h-full object-cover" />
+              </div>
+              <h3 class="text-xl font-extrabold text-[#004b87] mb-1">{toTitleCase(doc.nombre)}</h3>
+              <p class="text-[#00a3e0] font-bold text-sm uppercase tracking-wider mb-4">{toTitleCase(doc.especialidad) || 'Medicina Crítica'}</p>
+              <span class="inline-flex items-center text-sm font-bold text-slate-500">
+                Ver perfil <i class="ph ph-arrow-right ml-1.5"></i>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <!-- 6 y 7. FAQ, Servicios Relacionados y CTA Final Urgencias -->
   <section class="py-24 bg-white relative">

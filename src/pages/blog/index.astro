@@ -29,7 +29,7 @@ const getAuthorDoc = (postTags: string[]) => {
   if (!postTags || postTags.length === 0) return { name: "Dr. Guardias", url: "/directorio" };
   const tag = postTags[0].toLowerCase();
   if (tag.includes('ciruga') || tag.includes('bariatr')) return { name: "Departamento Cirugía", url: "/directorio?especialidad=cirugia-general" };
-  if (tag.includes('cardiolo')) return { name: "Dept. Cardiología", url: "/directorio?especialidad=cardiologia-clinica" };
+  if (tag.includes('cardiolo')) return { name: "Dept. Cardiología", url: "/directorio?especialidad=cardiologia" };
   if (tag.includes('mater')) return { name: "Dept. Materno", url: "/directorio?especialidad=ginecologia-y-obstetricia" };
   return { name: "Especialistas CMS", url: "/directorio" };
 };

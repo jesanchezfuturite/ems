@@ -74,11 +74,9 @@ const apiSpecialties = [
   { nombre: "Angiología", desc: "Expertos en salud vascular. Tratamiento de várices, insuficiencia venosa, trombosis y enfermedades de arterias y vasos linfáticos." },
   { nombre: "Audiología, Otoneurología y Foniatría", desc: "Diagnóstico y rehabilitación de problemas de audición, trastornos del equilibrio (vértigo) y alteraciones de la voz y el lenguaje." },
   { nombre: "Cardiología", desc: "Especialistas en la salud del corazón. Prevención y tratamiento de hipertensión, arritmias, infartos y enfermedades cardiovasculares." },
-  { nombre: "Cardiología Clínica", desc: "Enfoque en el diagnóstico no invasivo y manejo médico de enfermedades cardíacas crónicas y prevención de riesgos coronarios." },
   { nombre: "Cirugía General", desc: "Especialistas en procedimientos quirúrgicos del aparato digestivo, sistema endocrino y reparación de hernias o patologías abdominales." },
-  { nombre: "Cirugia Pediatrica", desc: "Intervenciones quirúrgicas especializadas en niños y adolescentes, desde recién nacidos hasta la etapa de crecimiento." },
+  { nombre: "Cirugía Pediátrica", desc: "Intervenciones quirúrgicas especializadas en niños y adolescentes, desde recién nacidos hasta la etapa de crecimiento." },
   { nombre: "Cirugía Plástica y Reconstructiva", desc: "Procedimientos estéticos y reconstructivos para mejorar la apariencia o corregir anomalías congénitas, quemaduras y traumatismos." },
-  { nombre: "Cirujano General", desc: "Médico experto en cirugías de emergencia y programadas para tratar afecciones abdominales, tejidos blandos y glándulas." },
   { nombre: "Dermatología", desc: "Cuidado integral de la piel, cabello y uñas. Tratamiento de acné, manchas, cáncer de piel, dermatitis y procedimientos estéticos dermatológicos." },
   { nombre: "Endocrinología", desc: "Especialistas en hormonas y metabolismo. Manejo de diabetes, trastornos de la tiroides, obesidad, SOP y desequilibrios hormonales." },
   { nombre: "Gastroenterología", desc: "Diagnóstico y tratamiento de enfermedades del aparato digestivo: gastritis, colitis, reflujo, úlceras y realización de endoscopias." },
@@ -87,7 +85,7 @@ const apiSpecialties = [
   { nombre: "Hematología", desc: "Expertos en enfermedades de la sangre y órganos hematopoyéticos, como anemia, leucemia, linfomas y problemas de coagulación." },
   { nombre: "Hepatología", desc: "Especialidad enfocada exclusivamente en el hígado, vesícula biliar y vías biliares. Tratamiento de hepatitis, cirrosis e hígado graso." },
   { nombre: "Infectología", desc: "Diagnóstico y tratamiento de enfermedades causadas por virus, bacterias, parásitos o hongos (VIH, infecciones respiratorias, hepatitis, etc.)." },
-  { nombre: "Medicina Crítica", desc: "Médicos intensivistas dedicados al cuidado de pacientes en estado grave o crítico dentro de la Unidad de Cuidados Intensivos (UCI)." },
+  { nombre: "Medicina Crítica", href: "/servicios/cuidados-intensivos", desc: "Médicos intensivistas dedicados al cuidado de pacientes en estado grave o crítico dentro de la Unidad de Cuidados Intensivos (UCI)." },
   { nombre: "Medicina de Urgencias", desc: "Atención inmediata de emergencias médicas y situaciones que ponen en riesgo la vida del paciente de forma súbita." },
   { nombre: "Medicina Familiar", desc: "Atención médica primaria y continua para todos los miembros de la familia, con un enfoque preventivo y de salud integral." },
   { nombre: "Medicina General", desc: "Consulta médica de primer contacto para diagnósticos iniciales, chequeos generales y referencia a especialistas." },
@@ -99,10 +97,7 @@ const apiSpecialties = [
   { nombre: "Nutrición Clínica", desc: "Diseño de planes de alimentación terapéuticos para pacientes con enfermedades específicas, control de peso y mejora de hábitos alimenticios." },
   { nombre: "Odontología", desc: "Cuidado integral de la salud bucodental. Tratamiento de caries, limpieza dental, ortodoncia, endodoncia y estética dental." },
   { nombre: "Oftalmología", desc: "Salud visual y cuidado de los ojos. Tratamiento de cataratas, glaucoma, miopía, astigmatismo y cirugías oculares." },
-  { nombre: "Ortopedia", desc: "Diagnóstico y tratamiento de lesiones o deformidades en huesos, articulaciones, ligamentos y tendones." },
   { nombre: "Otorrinolaringología", desc: "Especialistas en oído, nariz y garganta. Tratamiento de sinusitis, pérdida de audición, amigdalitis y problemas de equilibrio." },
-  { nombre: "Otorrinolaringología y Cirugía de Cabeza y Cuello", desc: "Tratamiento avanzado de patologías complejas que afectan el área facial, el cuello y las vías aéreas superiores." },
-  { nombre: "Pediatra", desc: "Cuidado médico integral para bebés, niños y adolescentes, monitoreando su crecimiento, desarrollo y esquema de vacunación." },
   { nombre: "Pediatría", desc: "Cuidado médico integral para bebés, niños y adolescentes, monitoreando su crecimiento, desarrollo y esquema de vacunación." },
   { nombre: "Psicología", desc: "Apoyo terapéutico para la salud mental. Manejo de ansiedad, depresión, estrés y procesos emocionales a través de terapia." },
   { nombre: "Psiquiatría", desc: "Diagnóstico y tratamiento médico de trastornos mentales y del comportamiento, con enfoque en el equilibrio clínico y farmacológico." },
@@ -231,7 +226,7 @@ const remainingSpecs = apiSpecialties.slice(9);
                  {spec.desc}
                </p>
                <div class="mt-auto pt-4 w-full">
-                 <a href={`/especialidades/${slugify(spec.nombre)}`} class="text-sky-600 font-semibold text-sm flex items-center opacity-0 group-hover:opacity-100 transition-opacity">
+                 <a href={spec.href ?? `/especialidades/${slugify(spec.nombre)}`} class="text-sky-600 font-semibold text-sm flex items-center opacity-0 group-hover:opacity-100 transition-opacity">
                    Ver más <i class="ph ph-arrow-right ml-1"></i>
                  </a>
                </div>
@@ -477,7 +472,7 @@ const remainingSpecs = apiSpecialties.slice(9);
                    ${spec.desc}
                  </p>
                  <div class="mt-auto pt-4 w-full">
-                   <a href="/especialidades/${slugify(spec.nombre)}" class="text-sky-600 font-semibold text-sm flex items-center opacity-0 group-hover:opacity-100 transition-opacity">
+                   <a href="${spec.href || `/especialidades/${slugify(spec.nombre)}`}" class="text-sky-600 font-semibold text-sm flex items-center opacity-0 group-hover:opacity-100 transition-opacity">
                      Ver más <i class="ph ph-arrow-right ml-1"></i>
                    </a>
                  </div>

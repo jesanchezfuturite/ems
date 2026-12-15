@@ -53,8 +53,11 @@ export const POST: APIRoute = async ({ request, url }) => {
   if (paths.size === 0) {
     return json({ error: 'El médico no existe en el API; envía también "nombre" para limpiar su página' }, 422);
   }
-  // /maternidad muestra ginecólogos del API; se regenera con cualquier cambio de médico.
-  if (body.type === 'doctor') paths.add('/maternidad');
+  // /maternidad (ginecólogos) y la UCI (intensivistas) muestran médicos del API; se regeneran con cualquier cambio de médico.
+  if (body.type === 'doctor') {
+    paths.add('/maternidad');
+    paths.add('/servicios/cuidados-intensivos');
+  }
 
   const results = await Promise.all(
     [...paths].map(async (path) => {

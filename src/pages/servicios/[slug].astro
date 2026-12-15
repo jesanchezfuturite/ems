@@ -38,10 +38,10 @@ export function getStaticPaths() {
         description: "Diagnóstico por imagen avanzado en resoluciones HD. Tomografías de precisión y resonancias sin claustrofobia para dictámenes exactos.",
         definition: "El Servicio de Imagenología del hospital es una unidad diagnóstica de alta tecnología que utiliza radiaciones de baja dosis computarizadas, ultrasonido y campos magnéticos para generar imágenes internas del cuerpo humano con una precisión anatómica y estructural milimétrica.",
         catalog: [
-          { icon: "ph-activity", name: "Resonancia Magnética (Alto Tesla)", desc: "Estudios no radiológicos para visualizar detalladamente ligamentos, cerebro y tumores mediante potente tecnología magnética 3D." },
-          { icon: "ph-disc", name: "Tomografía Computarizada (TAC)", desc: "Tomógrafo Multicorte de altísima velocidad que realiza escaneos cardiovasculares y corporales completos en tiempos récord de apnea respiratoria." },
-          { icon: "ph-waves", name: "Ultrasonido Doppler", desc: "Ecosonogramas maternos y análisis de circulación vascular en tiempo real sin involucrar absolutamente ninguna clase de radiación." },
-          { icon: "ph-skeleton", name: "Rayos X Inteligentes", desc: "Radiología digital de dosis optimizada. Disminuye la exposición de radiación al paciente con una nitidez abismal superior a métodos convencionales." }
+          { icon: "ph-activity", name: "Resonancia Magnética", desc: "Estudios no radiológicos para visualizar detalladamente ligamentos, cerebro y tumores mediante potente tecnología magnética 3D.", href: "/servicios/imagenologia/resonancia-magnetica" },
+          { icon: "ph-disc", name: "Tomografía Computarizada (TAC)", desc: "Tomógrafo Multicorte de altísima velocidad que realiza escaneos cardiovasculares y corporales completos en tiempos récord de apnea respiratoria.", href: "/servicios/imagenologia/tomografia" },
+          { icon: "ph-waves", name: "Ultrasonido", desc: "Ecosonogramas maternos y análisis de circulación vascular en tiempo real sin involucrar absolutamente ninguna clase de radiación.", href: "/servicios/imagenologia/ultrasonido" },
+          { icon: "ph-skeleton", name: "Rayos X", desc: "Radiología digital de dosis optimizada. Disminuye la exposición de radiación al paciente con una nitidez abismal superior a métodos convencionales.", href: "/servicios/imagenologia/rayos-x" }
         ],
         steps: [
           { icon: "ph-clipboard-text", title: "Preparación", desc: "Recepción de indicaciones según el estudio, colocación de bata y en su caso, abordaje de vena para la administración de medios de contraste." },
@@ -90,7 +90,7 @@ export function getStaticPaths() {
         description: "Bloque quirúrgico de ultra-alta seguridad. Tecnología anti-infecciones y soporte anestesiológico permanente para cirugías exitosas.",
         definition: "El área de Quirófanos Centrales es un bloque quirúrgico hermético y de máxima bioseguridad, diseñado para la ejecución clínica de procedimientos desde baja hasta extrema complejidad apoyado por tecnología robótica, soportes vitales avanzados y monitoreo anestesiológico intransigente.",
         catalog: [
-          { icon: "ph-scissors", name: "Cirugía General y Laparoscopía", desc: "Desde apéndices hasta extirpación biliar. Todo a través de métodos de mínima incisión usando visores y manipuladores ópticos cerrados." },
+          { icon: "ph-scissors", name: "Cirugía General", desc: "Desde apéndices hasta extirpación biliar y hernias, con técnica abierta o de mínima invasión según cada caso.", href: "/especialidades/cirugia-general" },
           { icon: "ph-bone", name: "Ortopedia y Prótesis", desc: "Clavado, reemplazos articulares e intervenciones de columna. Realizado en salas super aisladas preparadas con flujo de aire laminar." },
           { icon: "ph-brain", name: "Neurocirugía Altamente Compleja", desc: "Salas equipadas con sistemas de arcos de neuronavegación para preservar milimétricamente el tejido vital nervioso o cerebro espinal del paciente." },
           { icon: "ph-heart", name: "Cirugía Cardiovascular y Tórax", desc: "Unidades extendidas con consolas integrales de bypass cardiopulmonar permanente apoyando al equipo de cardiocirujanos de alto perfil." }
@@ -105,6 +105,33 @@ export function getStaticPaths() {
           { q: "¿Me puede acompañar alguien hasta adentro por los nervios?", a: "Para mantener la esterilidad del ambiente quirúrgico, los acompañantes deben esperar en las confortables salas conjuntas de hospital. Solo se hace caso de excepción protocolizada para padres en cirugías exclusivamente pediátricas." },
           { q: "¿El quirófano atiende urgencias o solo cirugías programadas?", a: "El bloque quirúrgico cuenta todo el tiempo con salas reservadas operando 24/7 listas para recibir una emergencia que requiera intervención de supervivencia súbita sin trabas o esperas." },
           { q: "¿El seguro entra directamente o tengo que cubrir equipo extra?", a: "Todas las salas están blindadas según convenio con las aseguradoras. Para cirugías programadas generamos un presupuesto acoplado, garantizando que entres y salgas de la sala con un trámite 100% administrativo, evitando cobros sorpresas por derechos de quirófano en la red amparada." }
+        ]
+      }
+    },
+    {
+      // Página dedicada a la técnica laparoscópica; /especialidades/cirugia-general se queda con la especialidad.
+      params: { slug: "cirugia-laparoscopica" },
+      props: {
+        heroImage: "/images/cirugia_gen.webp",
+        title: "Cirugía Laparoscópica",
+        description: "Cirugía de mínima invasión con incisiones pequeñas, menos dolor posoperatorio y una recuperación más rápida. Vesícula, hernias, apéndice y más.",
+        definition: "La cirugía laparoscópica es una técnica de mínima invasión: en lugar de una incisión grande, el cirujano hace pequeñas incisiones por las que introduce una cámara (laparoscopio) e instrumentos delgados, y opera viendo el interior del abdomen en un monitor. Comparada con la cirugía abierta, suele causar menos dolor, dejar cicatrices más pequeñas y permitir volver antes a las actividades diarias. El cirujano valora en cada caso si es la técnica adecuada.",
+        catalog: [
+          { icon: "ph-first-aid", name: "Cirugía de Vesícula", desc: "Colecistectomía laparoscópica para tratar piedras en la vesícula y su inflamación." },
+          { icon: "ph-bandaids", name: "Reparación de Hernias", desc: "Hernioplastia laparoscópica de hernias inguinales, umbilicales e incisionales." },
+          { icon: "ph-siren", name: "Apendicectomía", desc: "Extirpación del apéndice por laparoscopía en casos de apendicitis." },
+          { icon: "ph-magnifying-glass", name: "Laparoscopía Diagnóstica", desc: "Revisión directa del abdomen cuando los estudios de imagen no son suficientes para un diagnóstico." }
+        ],
+        steps: [
+          { icon: "ph-stethoscope", title: "Valoración con el Cirujano", desc: "Consulta, revisión de estudios y confirmación de que la técnica laparoscópica es adecuada para tu caso." },
+          { icon: "ph-scissors", title: "Cirugía de Mínima Invasión", desc: "Procedimiento bajo anestesia general en el Quirófano Central, a través de pequeñas incisiones." },
+          { icon: "ph-house-line", title: "Recuperación y Alta", desc: "Vigilancia en recuperación; en muchos casos el alta es el mismo día o al día siguiente, según indique tu cirujano." }
+        ],
+        infrastructure: "Los procedimientos laparoscópicos se realizan en el Quirófano Central, con equipo de laparoscopía, monitoreo anestésico continuo y área de recuperación posanestésica, respaldados por el equipo de cirujanos generales del hospital.",
+        faqs: [
+          { q: "¿Qué ventajas tiene la cirugía laparoscópica frente a la cirugía abierta?", a: "En general, incisiones más pequeñas, menos dolor después de la cirugía, menor riesgo de infección de la herida y una recuperación más rápida. Tu cirujano te explicará si aplica a tu caso." },
+          { q: "¿Cuánto tiempo tarda la recuperación de una cirugía laparoscópica?", a: "Depende del procedimiento y de cada paciente. En cirugías como la de vesícula, muchas personas retoman actividades ligeras en pocos días; tu cirujano te dará indicaciones específicas." },
+          { q: "¿Toda cirugía se puede hacer por laparoscopía?", a: "No. Algunos casos requieren cirugía abierta por la gravedad del padecimiento, cirugías previas u otras condiciones. Incluso durante el procedimiento, el cirujano puede decidir cambiar a cirugía abierta por tu seguridad." }
         ]
       }
     }
@@ -252,6 +279,11 @@ const jsonLd = {
              <p class="text-sm text-slate-600 leading-relaxed font-medium flex-grow">
                {item.desc}
              </p>
+             {item.href && (
+               <a href={item.href} class="inline-flex items-center gap-1 mt-4 text-sm font-bold text-[#00a3e0] hover:text-[#004b87] transition-colors">
+                 Conoce más <i class="ph ph-arrow-right"></i>
+               </a>
+             )}
           </div>
         ))}
       </div>

@@ -12,7 +12,8 @@ El proyecto en Astro genera casi todo el sitio en el build (SSG). El blog y los 
 * **Revalidación al guardar:** el backend llama a `POST /api/revalidate` con `Authorization: Bearer <ISR_BYPASS_TOKEN>` y `Content-Type: application/json`:
   * Médico: `{ "type": "doctor", "id": 261, "nombre": "<nombre anterior, opcional>" }`
   * Artículo: `{ "type": "article", "slug": "<slug>", "previousSlug": "<opcional>" }`
-* **`/maternidad`** también usa ISR: el webhook la regenera con cualquier `{ "type": "doctor" }`, porque su sección de especialistas sale del API.
+* **`/maternidad`** y **`/servicios/cuidados-intensivos`** también usan ISR: el webhook las regenera con cualquier `{ "type": "doctor" }`, porque sus secciones de médicos salen del API (ginecólogos, ID 18; intensivistas de Medicina Crítica, ID 39).
+* **Especialidades fusionadas:** las URLs duplicadas de `/especialidades/...` redirigen con 301 desde `redirects` en `astro.config.mjs`. Si se quita una especialidad de las listas, agregar ahí su redirección.
 * **Variables de entorno** (ver `.env.example`): `PUBLIC_API_URL` e `ISR_BYPASS_TOKEN` (secreto de 32 caracteres o más, configurado en Vercel).
 
 ### 2. Módulo: Directorio Médico (`src/pages/directorio.astro`)

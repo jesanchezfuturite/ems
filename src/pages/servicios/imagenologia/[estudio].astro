@@ -1,0 +1,188 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import { ESTUDIOS, type Estudio } from "../../../data/estudiosImagen";
+
+// Una página por estudio de imagen, para que cada uno posicione su propia búsqueda
+// ("resonancia magnética en monterrey", "tomografía en monterrey", etc.).
+// /servicios/imagenologia queda como página central que enlaza a todas.
+// Los datos de cada estudio están en src/data/estudiosImagen.ts.
+
+export function getStaticPaths() {
+  return ESTUDIOS.map((estudio) => ({ params: { estudio: estudio.slug }, props: { estudio } }));
+}
+
+const { estudio } = Astro.props as { estudio: Estudio };
+const otros = ESTUDIOS.filter((e) => e.slug !== estudio.slug);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ImagingTest",
+      "name": estudio.nombre,
+      "description": estudio.definition,
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Imagenología", "item": new URL("/servicios/imagenologia", Astro.url).href },
+        { "@type": "ListItem", "position": 2, "name": estudio.nombre, "item": new URL(Astro.url.pathname, Astro.url).href },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": estudio.faqs.map((faq) => ({
+        "@type": "Question",
+        "name": faq.q,
+        "acceptedAnswer": { "@type": "Answer", "text": faq.a },
+      })),
+    },
+  ],
+};
+---
+
+<Layout
+  title={`${estudio.nombre} en Monterrey | Estudio de Imagenología`}
+  description={estudio.description}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <!-- 1. Hero -->
+  <section class="relative bg-slate-900 pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="/images/img_imagenologia.webp" alt={`Estudio de ${estudio.nombre}`} class="w-full h-full object-cover opacity-30 mix-blend-overlay filter grayscale" />
+      <div class="absolute inset-0 bg-[#004b87]/80"></div>
+      <div class="absolute inset-0 bg-gradient-to-tr from-slate-900 via-[#004b87]/60 to-[#00a3e0]/20"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 flex flex-col items-center lg:items-start text-center lg:text-left">
+      <nav aria-label="Ruta de navegación" class="mb-6 text-sm text-blue-100">
+        <a href="/servicios/imagenologia" class="hover:text-white underline-offset-4 hover:underline">Imagenología</a>
+        <i class="ph ph-caret-right mx-2 text-[#00a3e0]"></i>
+        <span class="text-white font-semibold">{estudio.nombre}</span>
+      </nav>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-6 leading-[1.1] tracking-tight drop-shadow-lg">
+        {estudio.nombre} <br class="hidden lg:block"/><span class="text-[#00a3e0]">en Monterrey</span>
+      </h1>
+      <p class="text-lg sm:text-xl text-blue-100 mb-10 max-w-2xl leading-relaxed font-light">
+        {estudio.description}
+      </p>
+      <a href="/contacto" class="inline-flex items-center justify-center px-10 py-4 bg-[#00a3e0] text-white text-lg font-bold rounded-2xl hover:bg-white hover:text-[#004b87] transition-all shadow-xl shadow-[#00a3e0]/30 transform hover:-translate-y-1">
+        Agendar Estudio <i class="ph ph-calendar-check text-2xl ml-3"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- 2. Datos rápidos -->
+  <div class="bg-white border-b border-slate-200 relative z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 py-6 md:divide-x divide-slate-100">
+        {estudio.datos.map((dato) => (
+          <div class="flex items-center gap-4 px-4">
+            <i class={`ph ${dato.icon} text-4xl text-[#00a3e0] flex-shrink-0`}></i>
+            <div>
+              <p class="font-bold text-[#004b87]">{dato.label}</p>
+              <p class="text-sm text-slate-500">{dato.value}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. ¿Qué es? -->
+  <section class="py-20 bg-slate-50 relative overflow-hidden">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <h2 class="text-3xl md:text-4xl font-black text-[#004b87] mb-8">{estudio.queEs}</h2>
+      <div class="glass-card bg-white p-8 md:p-12 rounded-[2rem] border border-slate-200 shadow-lg">
+        <p class="text-slate-700 text-lg md:text-xl leading-relaxed font-medium">{estudio.definition}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ¿Para qué sirve? -->
+  <section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-5xl font-black text-[#004b87] mb-4">¿Para qué sirve?</h2>
+        <p class="text-slate-600 text-lg font-medium">Tu médico puede indicarlo, entre otros casos, para:</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {estudio.usos.map((uso) => (
+          <div class="glass-card bg-slate-50 border border-slate-200 p-8 rounded-[2rem] flex flex-col h-full">
+            <div class="w-14 h-14 bg-sky-50 text-[#00a3e0] rounded-xl flex items-center justify-center mb-6 shadow-sm">
+              <i class={`ph ${uso.icon} text-3xl`}></i>
+            </div>
+            <h3 class="text-xl font-bold text-[#004b87] mb-3">{uso.name}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed font-medium">{uso.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Preparación -->
+  <section class="py-24 bg-slate-50 border-y border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl md:text-4xl font-black text-[#004b87] mb-8 text-center">¿Cómo prepararte para tu estudio?</h2>
+      <ul class="space-y-4">
+        {estudio.preparacion.map((paso) => (
+          <li class="flex items-start gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <i class="ph ph-check-circle text-2xl text-[#00a3e0] flex-shrink-0 mt-0.5"></i>
+            <span class="text-slate-700 font-medium leading-relaxed">{paso}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="text-sm text-slate-500 mt-6 text-center">Las indicaciones exactas dependen del estudio solicitado; te las confirmamos al agendar.</p>
+    </div>
+  </section>
+
+  <!-- 6. Preguntas frecuentes -->
+  <section class="py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-black text-[#004b87] text-center mb-12">Preguntas frecuentes sobre {estudio.conArticulo}</h2>
+      <div class="space-y-4">
+        {estudio.faqs.map((faq) => (
+          <details class="bg-slate-50 rounded-2xl p-6 group cursor-pointer border border-slate-200 shadow-sm">
+            <summary class="text-lg md:text-xl font-bold text-[#004b87] flex justify-between items-center outline-none list-none [&::-webkit-details-marker]:hidden">
+              {faq.q}
+              <i class="ph ph-caret-down transform group-open:rotate-180 transition-transform text-[#00a3e0] text-2xl"></i>
+            </summary>
+            <div class="mt-4 text-slate-600 font-medium leading-relaxed border-t border-slate-200 pt-4 text-base">{faq.a}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Otros estudios (enlazado interno) -->
+  <section class="py-24 bg-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl md:text-4xl font-black text-[#004b87] text-center mb-12">Otros estudios de imagen</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {otros.map((e) => (
+          <a href={`/servicios/imagenologia/${e.slug}`} class="bg-white p-8 rounded-[2rem] border border-slate-200 shadow-sm hover:shadow-xl hover:border-[#00a3e0] transition-all flex flex-col">
+            <i class={`ph ${e.icon} text-4xl text-[#00a3e0] mb-4`}></i>
+            <h3 class="text-xl font-bold text-[#004b87] mb-2">{e.nombre}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4 flex-grow">{e.resumen}</p>
+            <span class="inline-flex items-center gap-1 text-sm font-bold text-[#00a3e0]">Ver estudio <i class="ph ph-arrow-right"></i></span>
+          </a>
+        ))}
+      </div>
+      <div class="text-center mt-12">
+        <a href="/servicios/imagenologia" class="font-bold text-[#004b87] hover:text-[#00a3e0] underline underline-offset-4">Ver todo el servicio de Imagenología</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CTA -->
+  <section class="py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl md:text-5xl font-black text-[#004b87] mb-6">Agenda tu estudio de {estudio.nombre}</h2>
+      <p class="text-lg text-slate-600 mb-10 font-medium">Escríbenos y te ayudamos con la preparación y el horario de tu estudio.</p>
+      <a href="/contacto" class="inline-flex items-center justify-center px-10 py-5 bg-[#00a3e0] text-white text-xl font-bold rounded-2xl hover:bg-[#004b87] transition-all shadow-xl shadow-[#00a3e0]/30">
+        <i class="ph ph-calendar-check text-2xl mr-3"></i> Agendar Estudio
+      </a>
+    </div>
+  </section>
+</Layout>

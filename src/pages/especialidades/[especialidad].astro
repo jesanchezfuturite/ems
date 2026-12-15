@@ -7,9 +7,10 @@ export async function getStaticPaths() {
   const cardiologiaParams = {
     params: { especialidad: "cardiologia" },
     props: {
-      title: "Cardiología en Monterrey",
+      nombre: "Cardiología",
+      medico: "Cardiólogo",
       heroText:
-        "Especialistas altamente capacitados en el diagnóstico rápido y tratamiento avanzado de enfermedades del corazón. Porque el tiempo es vida, ofrecemos atención cardiológica con tecnología de última generación.",
+        "Cardiólogos altamente capacitados en el diagnóstico rápido y tratamiento avanzado de enfermedades del corazón. Porque el tiempo es vida, ofrecemos atención cardiológica con tecnología de última generación.",
       definition:
         "La cardiología es la especialidad médica dedicada al estudio, diagnóstico, tratamiento y prevención de las enfermedades que afectan el corazón y los vasos sanguíneos. Los cardiólogos son expertos en el manejo de condiciones complejas desde arritmias hasta insuficiencia cardíaca, utilizando métodos no invasivos y cirugía avanzada para restaurar la salud cardiovascular del paciente.",
       symptoms: [
@@ -50,44 +51,89 @@ export async function getStaticPaths() {
     },
   };
 
+  // Cirugía General con contenido propio. La técnica laparoscópica tiene su página aparte
+  // (/servicios/cirugia-laparoscopica) para que las dos no compitan por la misma búsqueda.
+  const cirugiaGeneralParams = {
+    params: { especialidad: "cirugia-general" },
+    props: {
+      nombre: "Cirugía General",
+      medico: "Cirujano General",
+      heroText:
+        "Cirujanos generales certificados para el diagnóstico y tratamiento quirúrgico de padecimientos del abdomen, la pared abdominal y los tejidos blandos, tanto en cirugías programadas como de urgencia.",
+      definition:
+        "La cirugía general es la especialidad médica que diagnostica y trata, mediante cirugía, enfermedades del aparato digestivo, de la pared abdominal, de la piel y los tejidos blandos y de algunas glándulas como la tiroides. El cirujano general valora cada caso, decide si la cirugía es necesaria y elige la técnica más adecuada para el paciente: cirugía abierta o de mínima invasión.",
+      symptoms: [
+        { icon: "ph-warning-circle", text: "Dolor abdominal intenso o persistente" },
+        { icon: "ph-hamburger", text: "Dolor después de comer alimentos grasosos" },
+        { icon: "ph-circle-dashed", text: "Bulto en el abdomen, ombligo o ingle" },
+        { icon: "ph-thermometer-hot", text: "Dolor abdominal acompañado de fiebre" },
+        { icon: "ph-drop-half", text: "Coloración amarilla en piel u ojos" },
+        { icon: "ph-hand", text: "Bolitas o quistes en la piel" },
+      ],
+      diseases: [
+        { name: "Piedras en la vesícula", desc: "Cálculos biliares que provocan dolor, inflamación o infección de la vesícula." },
+        { name: "Hernias", desc: "Inguinales, umbilicales y de la pared abdominal, incluidas las que reaparecen tras una cirugía previa." },
+        { name: "Apendicitis", desc: "Inflamación del apéndice que requiere valoración y cirugía de urgencia." },
+        { name: "Lesiones de piel y tejidos blandos", desc: "Quistes, lipomas, abscesos y otras lesiones que requieren extirpación." },
+      ],
+      services: [
+        { title: "Cirugía de vesícula", copy: "Extirpación de la vesícula (colecistectomía) cuando hay cálculos o inflamación.", icon: "ph-first-aid" },
+        { title: "Reparación de hernias", copy: "Corrección de hernias inguinales, umbilicales e incisionales, con o sin malla.", icon: "ph-bandaids" },
+        { title: "Cirugía de urgencia", copy: "Atención quirúrgica de apendicitis y otros cuadros abdominales agudos, las 24 horas.", icon: "ph-siren" },
+        {
+          title: "Cirugía de mínima invasión",
+          copy: "Muchas de estas cirugías pueden hacerse por laparoscopía, con incisiones pequeñas y una recuperación más rápida.",
+          icon: "ph-scissors",
+          href: "/servicios/cirugia-laparoscopica",
+        },
+      ],
+      process: [
+        { step: "01", title: "Valoración Inicial", desc: "Consulta con el cirujano, revisión de síntomas e historial médico." },
+        { step: "02", title: "Estudios Preoperatorios", desc: "Análisis de laboratorio e imagen para confirmar el diagnóstico y planear la cirugía." },
+        { step: "03", title: "Cirugía", desc: "Procedimiento con la técnica más adecuada para tu caso: abierta o de mínima invasión." },
+        { step: "04", title: "Seguimiento", desc: "Revisiones posoperatorias hasta tu recuperación completa." },
+      ],
+      specialists: [],
+      faq: [
+        { q: "¿Qué enfermedades trata un cirujano general?", a: "Principalmente padecimientos del abdomen y la pared abdominal, como piedras en la vesícula, hernias y apendicitis, además de lesiones de piel y tejidos blandos." },
+        { q: "¿Todas las cirugías generales se pueden hacer por laparoscopía?", a: "No todas. El cirujano decide la técnica según el padecimiento, su gravedad y tu historial médico. Muchas cirugías de vesícula, hernia y apéndice sí pueden hacerse por laparoscopía." },
+        { q: "¿Cuándo debo acudir a urgencias por dolor abdominal?", a: "Si el dolor es intenso, no cede, se acompaña de fiebre o vómito, o se concentra en la parte baja derecha del abdomen, acude de inmediato a urgencias." },
+      ],
+    },
+  };
+
+  // `medico` es como busca el paciente ("endocrinólogo en monterrey"); el title y el H1 combinan ambas formas.
   const apiSpecialties = [
-    { nombre: "Alergología e Inmunología" },
-    { nombre: "Angiología" },
-    { nombre: "Audiología, Otoneurología y Foniatría" },
-    { nombre: "Cardiología Clínica" },
-    { nombre: "Cirugía General" },
-    { nombre: "Cirugia Pediatrica" },
-    { nombre: "Cirugía Plástica y Reconstructiva" },
-    { nombre: "Cirujano General" },
-    { nombre: "Dermatología" },
-    { nombre: "Endocrinología" },
-    { nombre: "Gastroenterología" },
-    { nombre: "Geriatría" },
-    { nombre: "Ginecología y Obstetricia" },
-    { nombre: "Hematología" },
-    { nombre: "Hepatología" },
-    { nombre: "Infectología" },
-    { nombre: "Medicina Crítica" },
-    { nombre: "Medicina de Urgencias" },
-    { nombre: "Medicina Familiar" },
-    { nombre: "Medicina General" },
-    { nombre: "Medicina Interna" },
-    { nombre: "Nefrología" },
-    { nombre: "Neumología" },
-    { nombre: "Neurocirugía" },
-    { nombre: "Neurología" },
-    { nombre: "Nutrición Clínica" },
-    { nombre: "Odontología" },
-    { nombre: "Oftalmología" },
-    { nombre: "Ortopedia" },
-    { nombre: "Otorrinolaringología" },
-    { nombre: "Otorrinolaringología y Cirugía de Cabeza y Cuello" },
-    { nombre: "Pediatra" },
-    { nombre: "Pediatría" },
-    { nombre: "Psicología" },
-    { nombre: "Psiquiatría" },
-    { nombre: "Traumatología y Ortopedia" },
-    { nombre: "Urología" }
+    { nombre: "Alergología e Inmunología", medico: "Alergólogo" },
+    { nombre: "Angiología", medico: "Angiólogo" },
+    { nombre: "Audiología, Otoneurología y Foniatría", medico: "Audiólogo" },
+    { nombre: "Cirugía Pediátrica", medico: "Cirujano Pediatra" },
+    { nombre: "Cirugía Plástica y Reconstructiva", medico: "Cirujano Plástico" },
+    { nombre: "Dermatología", medico: "Dermatólogo" },
+    { nombre: "Endocrinología", medico: "Endocrinólogo" },
+    { nombre: "Gastroenterología", medico: "Gastroenterólogo" },
+    { nombre: "Geriatría", medico: "Geriatra" },
+    { nombre: "Ginecología y Obstetricia", medico: "Ginecólogo" },
+    { nombre: "Hematología", medico: "Hematólogo" },
+    { nombre: "Hepatología", medico: "Hepatólogo" },
+    { nombre: "Infectología", medico: "Infectólogo" },
+    { nombre: "Medicina de Urgencias", medico: "Urgenciólogo" },
+    { nombre: "Medicina Familiar", medico: "Médico Familiar" },
+    { nombre: "Medicina General", medico: "Médico General" },
+    { nombre: "Medicina Interna", medico: "Internista" },
+    { nombre: "Nefrología", medico: "Nefrólogo" },
+    { nombre: "Neumología", medico: "Neumólogo" },
+    { nombre: "Neurocirugía", medico: "Neurocirujano" },
+    { nombre: "Neurología", medico: "Neurólogo" },
+    { nombre: "Nutrición Clínica", medico: "Nutriólogo" },
+    { nombre: "Odontología", medico: "Dentista" },
+    { nombre: "Oftalmología", medico: "Oftalmólogo" },
+    { nombre: "Otorrinolaringología", medico: "Otorrinolaringólogo" },
+    { nombre: "Pediatría", medico: "Pediatra" },
+    { nombre: "Psicología", medico: "Psicólogo" },
+    { nombre: "Psiquiatría", medico: "Psiquiatra" },
+    { nombre: "Traumatología y Ortopedia", medico: "Traumatólogo" },
+    { nombre: "Urología", medico: "Urólogo" }
   ];
 
   function slugify(text: string) {
@@ -101,12 +147,14 @@ export async function getStaticPaths() {
   }
 
   const otrasEspecialidades = apiSpecialties.map(spec => {
+    const medico = spec.medico.toLowerCase();
     return {
       params: { especialidad: slugify(spec.nombre) },
       props: {
-        title: `${spec.nombre} en Monterrey`,
-        heroText: `Expertos certificados y altamente capacitados en el diagnóstico rápido y tratamiento avanzado en el área de ${spec.nombre}. Ofrecemos atención médica integral con tecnología de última generación.`,
-        definition: `La ${spec.nombre} es la especialidad dedicada al estudio, diagnóstico, tratamiento y prevención de los padecimientos propios de esta rama médica. Nuestro equipo está preparado para brindarte la mejor atención.`,
+        nombre: spec.nombre,
+        medico: spec.medico,
+        heroText: `Consulta con un ${medico} certificado en Monterrey. Diagnóstico y tratamiento especializado en ${spec.nombre}, con atención integral.`,
+        definition: `La ${spec.nombre} es la especialidad dedicada al estudio, diagnóstico, tratamiento y prevención de los padecimientos propios de esta rama médica. El ${medico} es el profesional de la salud especializado en esta área, y nuestro equipo está preparado para brindarte la mejor atención.`,
         symptoms: [
           { icon: "ph-warning-circle", text: "Dolor o malestar continuo" },
           { icon: "ph-activity", text: "Aparición de síntomas repentinos" },
@@ -138,7 +186,7 @@ export async function getStaticPaths() {
           { name: "Médico Tratante", role: `Expeto en ${spec.nombre}`, img: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=2064&auto=format&fit=crop", link: "/directorio" },
         ],
         faq: [
-          { q: `¿Cuándo debo acudir al especialista en ${spec.nombre}?`, a: "Te recomendamos agendar una consulta si presentas síntomas persistentes, molestias recurrentes o si buscas valoración preventiva." },
+          { q: `¿Cuándo debo acudir con un ${medico}?`, a: "Te recomendamos agendar una consulta si presentas síntomas persistentes, molestias recurrentes o si buscas valoración preventiva." },
           { q: "¿Qué debo llevar a mi primera cita?", a: "Es útil llevar estudios médicos previos, análisis de laboratorio recientes y una lista de los medicamentos que estás tomando actualmente." },
           { q: "¿Cuentan con equipo para estudios relacionados?", a: "Sí, nuestras instalaciones están equipadas con tecnología de última generación para realizar los estudios diagnósticos solicitados por tu especialista." },
         ],
@@ -146,13 +194,14 @@ export async function getStaticPaths() {
     };
   });
 
-  return [cardiologiaParams, ...otrasEspecialidades];
+  return [cardiologiaParams, cirugiaGeneralParams, ...otrasEspecialidades];
 }
 
 const { especialidad } = Astro.params;
 // Recuperar Props e Inicializar Valores
 const {
-  title,
+  nombre,
+  medico,
   heroText,
   definition,
   symptoms,
@@ -162,6 +211,12 @@ const {
   specialists,
   faq,
 } = Astro.props;
+
+// Title y H1 combinan la especialidad con el médico, que es como busca el paciente.
+const title = `${nombre} en Monterrey`;
+const seoTitle = `${nombre} en Monterrey | Consulta con ${medico}`;
+// Meta description de máximo 160 caracteres, cortada en palabra completa.
+const seoDescription = heroText.length <= 160 ? heroText : heroText.slice(0, 157).replace(/\s+\S*$/, '') + '...';
 
 const medicalSpecialtySchema = {
   "@context": "https://schema.org",
@@ -189,8 +244,8 @@ const faqSchema = {
 ---
 
 <Layout
-  title={`${title} | Centro de Especialidades Médicas`}
-  description={heroText.substring(0, 160)}
+  title={seoTitle}
+  description={seoDescription}
 >
   <!-- SEO JSON-LD INJECTION -->
   <script type="application/ld+json" set:html={JSON.stringify(medicalSpecialtySchema)} />
@@ -206,7 +261,8 @@ const faqSchema = {
           <i class="ph-fill ph-stethoscope text-lg"></i> Especialidad Médica
         </div>
         <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-          {title}
+          {medico} en Monterrey
+          <span class="block text-2xl md:text-3xl font-semibold text-brand-cyan mt-3">Especialistas en {nombre}</span>
         </h1>
         <p class="text-lg md:text-xl text-slate-300 mb-8 leading-relaxed">
           {heroText}
@@ -248,7 +304,7 @@ const faqSchema = {
     <div class="container mx-auto px-4 max-w-4xl text-center">
       <div class="glass-card shadow-sm rounded-3xl p-8 md:p-12 border-brand-cyan/20">
         <h2 class="text-2xl md:text-3xl font-bold text-brand-blue mb-6">
-          ¿Qué es la {title.split(" ")[0]}?
+          ¿Qué es la {nombre}?
         </h2>
         <p class="text-lg md:text-xl text-slate-700 leading-relaxed font-medium">
           {definition}
@@ -261,7 +317,7 @@ const faqSchema = {
   <section class="py-16 md:py-24 bg-white">
     <div class="container mx-auto px-4 max-w-7xl">
       <div class="text-center max-w-2xl mx-auto mb-16">
-        <h2 class="text-3xl md:text-4xl font-bold text-brand-blue mb-4">¿Cuándo acudir al especialista?</h2>
+        <h2 class="text-3xl md:text-4xl font-bold text-brand-blue mb-4">¿Cuándo acudir al {medico.toLowerCase()}?</h2>
         <p class="text-slate-600 text-lg">Si presentas uno o más de estos síntomas, te recomendamos agendar una valoración médica de inmediato.</p>
       </div>
 
@@ -312,6 +368,11 @@ const faqSchema = {
             <i class={`ph ${service.icon} text-3xl text-brand-cyan mb-4`}></i>
             <h3 class="text-xl font-bold text-slate-800 mb-2">{service.title}</h3>
             <p class="text-slate-600 text-sm leading-relaxed">{service.copy}</p>
+            {service.href && (
+              <a href={service.href} class="inline-flex items-center gap-1 mt-3 text-sm font-bold text-brand-cyan hover:text-brand-blue transition-colors">
+                Conoce más <i class="ph ph-arrow-right"></i>
+              </a>
+            )}
           </div>
         ))}
       </div>
@@ -346,7 +407,7 @@ const faqSchema = {
   <!-- 8. Especialistas Destacados (E-E-A-T) - Carga dinámica desde API -->
   <section id="especialistas" class="py-16 md:py-24 bg-slate-50">
     <div class="container mx-auto px-4 max-w-7xl">
-      <h2 class="text-3xl md:text-4xl font-bold text-brand-blue text-center mb-16">Médicos Especialistas en {title.split(" ")[0]}</h2>
+      <h2 class="text-3xl md:text-4xl font-bold text-brand-blue text-center mb-16">Médicos Especialistas en {nombre}</h2>
       
       <!-- Contenedor dinámico -->
       <div id="specialists-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 max-w-4xl mx-auto">
