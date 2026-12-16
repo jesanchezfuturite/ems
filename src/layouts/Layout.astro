@@ -9,10 +9,14 @@ interface Props {
   canonicalURL?: string;
 }
 
+// Canonical: dominio de producción (`site` en astro.config.mjs) + ruta sin barra final ni parámetros.
+// No usar Astro.url.href: en el build vale localhost y en las páginas ISR trae ?x_astro_path=.
+const canonicalPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
 const {
   title,
   description = "Centro de Especialidades Médicas - Excelencia Médica a tu alcance.",
-  canonicalURL = Astro.url.href,
+  canonicalURL = new URL(canonicalPath, Astro.site).href,
 } = Astro.props;
 
 const schemaMarkup = {

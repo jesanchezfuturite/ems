@@ -7,6 +7,8 @@ const { ISR_BYPASS_TOKEN } = loadEnv(process.env.NODE_ENV ?? 'production', proce
 
 // https://astro.build/config
 export default defineConfig({
+  // Dominio de producción: base de los canonical, del sitemap y de las URLs absolutas del JSON-LD.
+  site: 'https://especialidadesmedicassur.com.mx',
   output: 'static',
   // URLs de especialidades duplicadas en el catálogo del administrador: se fusionan con 301 en la canónica
   // para que no compitan entre sí en Google.
