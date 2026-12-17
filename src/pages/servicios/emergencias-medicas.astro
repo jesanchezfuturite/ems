@@ -1,26 +1,11 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { emergencySchema, absUrl } from '../../lib/organization';
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "EmergencyService",
-      "@id": "https://midominio.com/servicios/emergencias-medicas",
-      "url": "https://midominio.com/servicios/emergencias-medicas",
-      "name": "Emergencias Médicas en Monterrey 24/7",
-      "description": "Atención médica de urgencias las 24 horas. Médicos especialistas, diagnóstico inmediato en sitio y equipo para pacientes en estado crítico.",
-      "telephone": "+52-81-8155-5000",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Av. Principal #123",
-        "addressLocality": "Monterrey",
-        "addressRegion": "NL",
-        "postalCode": "64000",
-        "addressCountry": "MX"
-      },
-      "image": "https://midominio.com/images/imggen_1.webp"
-    },
+    emergencySchema(absUrl("/servicios/emergencias-medicas"), "Emergencias Médicas en Monterrey 24/7", "Atención médica de urgencias las 24 horas. Médicos especialistas, diagnóstico inmediato en sitio y equipo para pacientes en estado crítico."),
     {
       "@type": "FAQPage",
       "mainEntity": [

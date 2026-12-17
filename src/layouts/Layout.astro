@@ -2,11 +2,16 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import { organizationSchema } from "../lib/organization";
 
 interface Props {
   title: string;
   description?: string;
   canonicalURL?: string;
+  /** Imagen al compartir en redes (ruta del sitio o URL absoluta). Por defecto, /images/og-default.jpg (1200x630). */
+  image?: string;
+  /** og:type: "website" por defecto; "article" en el blog, "profile" en los perfiles médicos. */
+  type?: "website" | "article" | "profile";
 }
 
 // Canonical: dominio de producción (`site` en astro.config.mjs) + ruta sin barra final ni parámetros.
@@ -17,22 +22,16 @@ const {
   title,
   description = "Centro de Especialidades Médicas - Excelencia Médica a tu alcance.",
   canonicalURL = new URL(canonicalPath, Astro.site).href,
+  image,
+  type = "website",
 } = Astro.props;
 
-const schemaMarkup = {
-  "@context": "https://schema.org",
-  "@type": "MedicalOrganization",
-  name: "Centro de Especialidades Médicas",
-  url: canonicalURL,
-  logo: "/images/logo.webp",
+// Open Graph / redes sociales: siempre URL absoluta. Si la imagen del API viene vacía, se usa la genérica.
+const ogImage = new URL(image || "/images/og-default.jpg", Astro.site).href;
+const isDefaultImage = !image;
 
-  contactPoint: {
-    "@type": "ContactPoint",
-    telephone: "+52-81-0000-0000",
-    contactType: "Urgencias",
-    availableLanguage: ["es", "en"],
-  },
-};
+// Organización con datos reales (src/lib/organization.ts); las páginas la referencian por su @id.
+const schemaMarkup = organizationSchema;
 ---
 
 <!doctype html>
@@ -49,6 +48,22 @@ const schemaMarkup = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph / Twitter: vista previa al compartir en WhatsApp, Facebook, LinkedIn, X -->
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="Centro de Especialidades Médicas Sur" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImage} />
+    {isDefaultImage && <meta property="og:image:width" content="1200" />}
+    {isDefaultImage && <meta property="og:image:height" content="630" />}
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
 
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

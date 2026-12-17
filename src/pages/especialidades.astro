@@ -5,22 +5,6 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "MedicalBusiness",
-      "name": "Centro de Especialidades Médicas en Monterrey",
-      "image": "https://christus.mx/sur/images/cirugia_gen.webp",
-      "@id": "https://christus.mx/sur",
-      "url": "https://christus.mx/sur",
-      "telephone": "+528180000000",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Av. Principal 123",
-        "addressLocality": "Monterrey",
-        "addressRegion": "NL",
-        "postalCode": "64000",
-        "addressCountry": "MX"
-      }
-    },
-    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -142,8 +126,7 @@ function slugify(text) {
     .replace(/\-\-+/g, '-'); // collapse dashes
 }
 
-const initialSpecs = apiSpecialties.slice(0, 9);
-const remainingSpecs = apiSpecialties.slice(9);
+const INITIAL_COUNT = 9;
 ---
 
 <Layout
@@ -214,19 +197,24 @@ const remainingSpecs = apiSpecialties.slice(9);
 
       <!-- Importante: Marcado interno con ul y li para SEO -->
       <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-x-8 list-none p-0 m-0" id="specialtiesList">
-        {initialSpecs.map((spec) => {
+        {/* Todas las especialidades van en el HTML (Google ve todos los enlaces); a partir de la 10ª se
+            ocultan con `hidden` y el botón las muestra de 9 en 9. */}
+        {apiSpecialties.map((spec, i) => {
           const sData = getSpecData(spec.nombre);
+          const href = spec.href ?? `/especialidades/${slugify(spec.nombre)}`;
           return (
-            <li class="specialty-card h-full group relative bg-white p-6 lg:p-8 rounded-[2rem] border border-slate-100 shadow-lg hover:shadow-2xl hover:border-sky-200 transition-all duration-500 flex flex-col items-start translate-y-0 hover:-translate-y-2">
+            <li class:list={["specialty-card h-full group relative bg-white p-6 lg:p-8 rounded-[2rem] border border-slate-100 shadow-lg hover:shadow-2xl hover:border-sky-200 transition-all duration-500 flex flex-col items-start translate-y-0 hover:-translate-y-2", { "hidden extra-spec": i >= INITIAL_COUNT }]}>
                <div class="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-sky-600 mb-6 group-hover:bg-sky-600 group-hover:text-white transition-colors duration-300">
                  <i class={`ph ${sData.icon} text-3xl`}></i>
                </div>
-               <h3 class="text-xl font-bold text-slate-900 mb-3 group-hover:text-sky-600 transition-colors uppercase leading-tight">{spec.nombre}</h3>
+               <h3 class="text-xl font-bold text-slate-900 mb-3 group-hover:text-sky-600 transition-colors uppercase leading-tight">
+                 <a href={href} class="hover:text-sky-600">{spec.nombre}</a>
+               </h3>
                <p class="text-slate-500 text-sm leading-relaxed mb-6">
                  {spec.desc}
                </p>
                <div class="mt-auto pt-4 w-full">
-                 <a href={spec.href ?? `/especialidades/${slugify(spec.nombre)}`} class="text-sky-600 font-semibold text-sm flex items-center opacity-0 group-hover:opacity-100 transition-opacity">
+                 <a href={href} aria-label={`Ver más sobre ${spec.nombre}`} class="text-sky-600 font-semibold text-sm flex items-center opacity-0 group-hover:opacity-100 transition-opacity">
                    Ver más <i class="ph ph-arrow-right ml-1"></i>
                  </a>
                </div>
@@ -235,16 +223,13 @@ const remainingSpecs = apiSpecialties.slice(9);
         })}
       </ul>
 
-      {remainingSpecs.length > 0 && (
+      {apiSpecialties.length > INITIAL_COUNT && (
         <div class="mt-20 mb-8 text-center" id="loadMoreContainer">
           <button id="loadMoreBtn" class="px-8 py-4 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 hover:text-sky-600 font-bold rounded-2xl shadow-sm transition-all focus:ring-4 focus:ring-sky-100 flex items-center justify-center mx-auto gap-2">
             Cargar más especialidades <i class="ph ph-caret-down font-bold"></i>
           </button>
         </div>
       )}
-
-      <!-- Store remaining elements in JS variable safely -->
-      <script type="application/json" id="remainingSpecData" set:html={JSON.stringify(remainingSpecs)}></script>
     </div>
   </section>
 
@@ -410,82 +395,22 @@ const remainingSpecs = apiSpecialties.slice(9);
   <script is:inline>
     document.addEventListener("DOMContentLoaded", () => {
       
-      // Load More Logic
+      // Cargar más: las tarjetas ya están en el HTML con `hidden`; se muestran de 9 en 9.
       const loadMoreBtn = document.getElementById('loadMoreBtn');
-      const dataNode = document.getElementById('remainingSpecData');
-      const listContainer = document.getElementById('specialtiesList');
       const loadMoreContainer = document.getElementById('loadMoreContainer');
-      
-      function getIcon(name) {
-        const n = name.toLowerCase();
-        let icon = "ph-stethoscope";
-        if (n.includes('cardio')) icon = "ph-heartbeat";
-        else if (n.includes('gastro')) icon = "ph-first-aid";
-        else if (n.includes('pediat')) icon = "ph-baby";
-        else if (n.includes('ortop') || n.includes('traum')) icon = "ph-activity";
-        else if (n.includes('neuro')) icon = "ph-brain";
-        else if (n.includes('derm')) icon = "ph-hand";
-        else if (n.includes('neumo')) icon = "ph-wind";
-        else if (n.includes('psiq') || n.includes('psic')) icon = "ph-brain";
-        else if (n.includes('hepa')) icon = "ph-drop";
-        else if (n.includes('hema')) icon = "ph-drop";
-        else if (n.includes('gine') || n.includes('obste')) icon = "ph-baby";
-        else if (n.includes('uro')) icon = "ph-drop";
-        else if (n.includes('cirug')) icon = "ph-scissors";
-        else if (n.includes('onco') || n.includes('cancer')) icon = "ph-dna";
-        else if (n.includes('alergi') || n.includes('inmun')) icon = "ph-plant";
-        else if (n.includes('bariat')) icon = "ph-person";
-        else if (n.includes('electro')) icon = "ph-activity";
-        else if (n.includes('endo')) icon = "ph-drop";
-        else if (n.includes('geri')) icon = "ph-users";
-        else if (n.includes('infec')) icon = "ph-shield-plus";
-        return icon;
-      }
 
-      function slugify(text) {
-        if (!text) return '';
-        return text.toString().toLowerCase().trim()
-          .normalize('NFD')
-          .replace(/[\u0300-\u036f]/g, '')
-          .replace(/\s+/g, '-')
-          .replace(/[^\w\-]+/g, '')
-          .replace(/\-\-+/g, '-');
-      }
-
-      if (loadMoreBtn && dataNode && listContainer) {
+      if (loadMoreBtn) {
         loadMoreBtn.addEventListener('click', () => {
-          let remainingSpecialties = JSON.parse(dataNode.textContent);
-          
-          const nextBatch = remainingSpecialties.splice(0, 9);
-          dataNode.textContent = JSON.stringify(remainingSpecialties);
-          
-          let newHtml = '';
-          nextBatch.forEach(spec => {
-            const icon = getIcon(spec.nombre);
-            newHtml += `
-              <li class="specialty-card new-added-card h-full group relative bg-white p-6 lg:p-8 rounded-[2rem] border border-slate-100 shadow-lg hover:shadow-2xl hover:border-sky-200 transition-all duration-500 flex flex-col items-start translate-y-0 hover:-translate-y-2">
-                 <div class="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-sky-600 mb-6 group-hover:bg-sky-600 group-hover:text-white transition-colors duration-300">
-                   <i class="ph ${icon} text-3xl"></i>
-                 </div>
-                 <h3 class="text-xl font-bold text-slate-900 mb-3 group-hover:text-sky-600 transition-colors uppercase leading-tight">${spec.nombre}</h3>
-                 <p class="text-slate-500 text-sm leading-relaxed mb-6">
-                   ${spec.desc}
-                 </p>
-                 <div class="mt-auto pt-4 w-full">
-                   <a href="${spec.href || `/especialidades/${slugify(spec.nombre)}`}" class="text-sky-600 font-semibold text-sm flex items-center opacity-0 group-hover:opacity-100 transition-opacity">
-                     Ver más <i class="ph ph-arrow-right ml-1"></i>
-                   </a>
-                 </div>
-              </li>
-            `;
+          const nextBatch = Array.from(document.querySelectorAll('#specialtiesList .extra-spec.hidden')).slice(0, 9);
+          nextBatch.forEach((el) => {
+            el.classList.remove('hidden');
+            el.classList.add('new-added-card');
           });
-          
-          listContainer.insertAdjacentHTML('beforeend', newHtml);
-          
-          if (remainingSpecialties.length === 0) {
+
+          if (!document.querySelector('#specialtiesList .extra-spec.hidden')) {
             loadMoreContainer.style.display = 'none';
           }
-          
+
           if (typeof window.gsap !== "undefined" && window.ScrollTrigger) {
             window.gsap.from(".new-added-card", {
               y: 40,
@@ -499,6 +424,8 @@ const remainingSpecs = apiSpecialties.slice(9);
                 window.ScrollTrigger.refresh();
               }
             });
+          } else {
+            nextBatch.forEach((el) => el.classList.remove('new-added-card'));
           }
         });
       }
@@ -508,7 +435,7 @@ const remainingSpecs = apiSpecialties.slice(9);
           if (typeof window.gsap !== "undefined" && window.ScrollTrigger) {
             
             // Animación de las cards de especialidad (Stagger)
-            window.gsap.from(".specialty-card:not(.new-added-card)", {
+            window.gsap.from(".specialty-card:not(.extra-spec)", {
               scrollTrigger: {
                 trigger: ".specialties-section",
                 start: "top 80%",

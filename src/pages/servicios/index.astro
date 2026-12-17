@@ -1,0 +1,98 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { ESTUDIOS } from "../../data/estudiosImagen";
+import { absUrl, orgRef } from "../../lib/organization";
+
+// Índice de servicios: el menú y el footer enlazan a /servicios en todas las páginas.
+// Al agregar un servicio nuevo, sumarlo aquí para que quede enlazado.
+const SERVICIOS = [
+  { href: "/servicios/emergencias-medicas", nombre: "Emergencias Médicas", icon: "ph-ambulance", desc: "Atención de urgencias las 24 horas, con especialistas y diagnóstico en sitio." },
+  { href: "/servicios/cuidados-intensivos", nombre: "Terapia Intensiva (UCI)", icon: "ph-heartbeat", desc: "Monitoreo continuo y soporte vital para pacientes en estado crítico." },
+  { href: "/servicios/quirofano", nombre: "Quirófano", icon: "ph-scissors", desc: "Bloque quirúrgico para cirugías programadas y de urgencia." },
+  { href: "/servicios/cirugia-laparoscopica", nombre: "Cirugía Laparoscópica", icon: "ph-scissors", desc: "Cirugía de mínima invasión: vesícula, hernias, apéndice y más." },
+  { href: "/servicios/hemodinamia", nombre: "Hemodinamia", icon: "ph-activity", desc: "Cateterismo y procedimientos cardiovasculares de mínima invasión." },
+  { href: "/servicios/endoscopia", nombre: "Endoscopia y Colonoscopia", icon: "ph-video-camera", desc: "Estudios del aparato digestivo para diagnóstico y tratamiento." },
+  { href: "/servicios/imagenologia", nombre: "Imagenología", icon: "ph-bone", desc: "Resonancia, tomografía, ultrasonido y rayos X." },
+  { href: "/servicios/laboratorio", nombre: "Laboratorio", icon: "ph-flask", desc: "Análisis clínicos con resultados confiables y tiempos de entrega cortos." },
+  { href: "/servicios/check-ups", nombre: "Check Ups", icon: "ph-clipboard-text", desc: "Chequeos médicos preventivos para todas las edades." },
+  { href: "/servicios/banco-de-sangre", nombre: "Banco de Sangre", icon: "ph-drop", desc: "Donación segura y disponibilidad de hemoderivados." },
+  { href: "/servicios/centro-de-trasplantes", nombre: "Centro de Trasplantes", icon: "ph-heart", desc: "Atención multidisciplinaria para trasplante de órganos." },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "url": absUrl("/servicios"),
+  "name": "Servicios médicos en Monterrey",
+  "about": orgRef,
+  "hasPart": [
+    ...SERVICIOS.map((s) => ({ "@type": "WebPage", "name": s.nombre, "url": absUrl(s.href) })),
+    ...ESTUDIOS.map((e) => ({ "@type": "WebPage", "name": e.nombre, "url": absUrl(`/servicios/imagenologia/${e.slug}`) })),
+  ],
+};
+---
+
+<Layout
+  title="Servicios Médicos en Monterrey | Urgencias, Cirugía e Imagenología"
+  description="Conoce todos los servicios del Centro de Especialidades Médicas Sur: urgencias 24/7, terapia intensiva, quirófano, imagenología, laboratorio, check ups y más."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <section class="relative bg-slate-900 pt-32 pb-16 lg:pt-40 lg:pb-20 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-tr from-slate-900 via-[#004b87] to-[#00a3e0]/40"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center lg:text-left">
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-6 leading-tight">
+        Servicios Médicos <span class="text-[#00a3e0]">en Monterrey</span>
+      </h1>
+      <p class="text-lg sm:text-xl text-blue-100 max-w-3xl leading-relaxed">
+        Urgencias, terapia intensiva, cirugía, estudios de imagen y laboratorio en un mismo lugar, con médicos especialistas certificados.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 list-none p-0 m-0">
+        {SERVICIOS.map((s) => (
+          <li>
+            <a href={s.href} class="h-full bg-white p-8 rounded-[2rem] border border-slate-200 shadow-sm hover:shadow-xl hover:border-[#00a3e0] transition-all flex flex-col group">
+              <span class="w-14 h-14 bg-sky-50 text-[#00a3e0] rounded-xl flex items-center justify-center mb-6 group-hover:bg-[#00a3e0] group-hover:text-white transition-colors">
+                <i class={`ph ${s.icon} text-3xl`}></i>
+              </span>
+              <h2 class="text-xl font-bold text-[#004b87] mb-3">{s.nombre}</h2>
+              <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">{s.desc}</p>
+              <span class="inline-flex items-center gap-1 text-sm font-bold text-[#00a3e0]">Ver servicio <i class="ph ph-arrow-right"></i></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="py-20 bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl md:text-4xl font-black text-[#004b87] text-center mb-12">Estudios de imagen</h2>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 list-none p-0 m-0">
+        {ESTUDIOS.map((e) => (
+          <li>
+            <a href={`/servicios/imagenologia/${e.slug}`} class="h-full bg-slate-50 p-6 rounded-[2rem] border border-slate-200 hover:shadow-lg hover:border-[#00a3e0] transition-all flex flex-col">
+              <i class={`ph ${e.icon} text-3xl text-[#00a3e0] mb-4`}></i>
+              <h3 class="text-lg font-bold text-[#004b87] mb-2">{e.nombre}</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">{e.resumen}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="py-20 bg-slate-100">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-3xl md:text-4xl font-black text-[#004b87] mb-6">¿No sabes qué servicio necesitas?</h2>
+      <p class="text-lg text-slate-600 mb-8">Escríbenos y te orientamos con el especialista o el estudio adecuado.</p>
+      <a href="/contacto" class="inline-flex items-center justify-center px-10 py-4 bg-[#00a3e0] text-white text-lg font-bold rounded-2xl hover:bg-[#004b87] transition-all shadow-xl shadow-[#00a3e0]/30">
+        <i class="ph ph-calendar-check text-2xl mr-3"></i> Contáctanos
+      </a>
+    </div>
+  </section>
+</Layout>

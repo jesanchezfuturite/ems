@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { orgRef, absUrl } from '../lib/organization';
 import { API_URL } from '../lib/api';
 
 const seoTitle = "Contacto y Ubicación | Centro de Especialidades Médicas en Monterrey";
@@ -8,56 +9,10 @@ const seoDescription = "Agenda tu consulta, resuelve tus dudas y encuentra cómo
 // JSON-LD
 const schema = {
   "@context": "https://schema.org",
-  "@type": "MedicalBusiness",
-  "name": "Centro de Especialidades Médicas Sur",
-  "image": "https://espmedicassur.com/logo.png",
-  "url": "https://espmedicassur.com/contacto",
-  "telephone": "+52 81 9245 3678",
-  "contactPoint": [
-    {
-      "@type": "ContactPoint",
-      "telephone": "+52 81 9245 3678",
-      "contactType": "Citas con Especialistas"
-    },
-    {
-      "@type": "ContactPoint",
-      "telephone": "+52 81 8155 5000",
-      "contactType": "Conmutador y Urgencias",
-      "availableLanguage": ["Spanish"]
-    }
-  ],
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Carretera Nacional No. 6501, Col. Estanzuela",
-    "addressLocality": "Monterrey",
-    "addressRegion": "N.L.",
-    "postalCode": "64988",
-    "addressCountry": "MX"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 25.5892631,
-    "longitude": -100.2587855
-  },
-  "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      "opens": "09:00",
-      "closes": "18:00"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "name": "Urgencias 24/7",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      "opens": "00:00",
-      "closes": "23:59"
-    }
-  ],
-  "parentOrganization": {
-    "@type": "Hospital",
-    "name": "CHRISTUS Hospital Sur"
-  }
+  "@type": "ContactPage",
+  "url": absUrl("/contacto"),
+  "name": seoTitle,
+  "about": orgRef,
 };
 ---
 
@@ -65,9 +20,7 @@ const schema = {
   title={seoTitle}
   description={seoDescription}
 >
-  <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-  </Fragment>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
   <style>
     /* Hide scrollbar for details */

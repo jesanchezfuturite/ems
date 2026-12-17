@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { orgRef, absUrl } from '../../lib/organization';
 
 // Plantilla Maestra (Dynamic Route) para interiores de servicio
 export function getStaticPaths() {
@@ -142,7 +143,7 @@ const { title, description, definition, catalog, steps, infrastructure, faqs, he
 const { slug } = Astro.params;
 
 // URL SEO Generator
-const currentUrl = `https://midominio.com/servicios/${slug}`;
+const currentUrl = absUrl(`/servicios/${slug}`);
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -153,10 +154,7 @@ const jsonLd = {
       "url": currentUrl,
       "name": `Servicio de ${title} en Monterrey`,
       "description": description,
-      "provider": {
-        "@type": "MedicalOrganization",
-        "name": "Centro Médico de Especialidades Monterrey"
-      }
+      "provider": orgRef
     },
     {
       "@type": "FAQPage",

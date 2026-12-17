@@ -1,20 +1,18 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { orgRef, absUrl } from '../../lib/organization';
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Service",
-      "@id": "https://midominio.com/servicios/endoscopia",
-      "url": "https://midominio.com/servicios/endoscopia",
+      "@id": absUrl("/servicios/endoscopia"),
+      "url": absUrl("/servicios/endoscopia"),
       "name": "Servicio de Endoscopia y Colonoscopia en Monterrey",
       "description": "Estudios especializados de endoscopia superior, colonoscopia y sigmoidoscopia con diagnóstico preciso y seguro para detectar enfermedades gastrointestinales.",
       "serviceType": "Estudios Médicos Gastrointestinales",
-      "provider": {
-        "@type": "MedicalOrganization",
-        "name": "Centro Médico de Especialidades"
-      }
+      "provider": orgRef
     },
     {
       "@type": "FAQPage",

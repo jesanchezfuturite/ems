@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://especialidadesmedicassur.com.mx/sitemap-index.xml

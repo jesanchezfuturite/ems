@@ -58,6 +58,8 @@ export const POST: APIRoute = async ({ request, url }) => {
     paths.add('/maternidad');
     paths.add('/servicios/cuidados-intensivos');
   }
+  // El sitemap dinámico lista perfiles y artículos: se regenera con cualquier alta, baja o cambio de URL.
+  paths.add('/sitemap-dinamico.xml');
 
   const results = await Promise.all(
     [...paths].map(async (path) => {

@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { ORG_ID, ORG_NAME, orgRef } from '../../lib/organization';
 import { getArticle } from '../../lib/api';
 
 // Se renderiza bajo demanda y queda en caché (ISR), así un artículo nuevo existe sin hacer build.
@@ -29,18 +30,8 @@ const schemaMarkup = {
   "headline": title,
   "description": description,
   "image": image,
-  "author": {
-    "@type": "Person",
-    "name": "Especialistas CMS"
-  },
-  "publisher": {
-    "@type": "MedicalOrganization",
-    "name": "Centro de Especialidades Médicas",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://christus.mx/sur/images/logo.webp"
-    }
-  },
+  "author": { "@type": "Organization", "@id": ORG_ID, "name": ORG_NAME },
+  "publisher": orgRef,
   "datePublished": datePub.toISOString()
 };
 ---
@@ -48,6 +39,8 @@ const schemaMarkup = {
 <Layout 
   title={`${title} | Blog Médico`}
   description={description}
+  image={image}
+  type="article"
 >
   <script type="application/ld+json" set:html={JSON.stringify(schemaMarkup)} />
 

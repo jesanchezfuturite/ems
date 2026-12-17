@@ -1,34 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { emergencySchema, absUrl } from '../lib/organization';
 
 // 1. SEO & Metadatos Críticos
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "EmergencyService",
-  "name": "Urgencias 24 Horas Centro de Especialidades Médicas",
-  "telephone": "+528181555000",
-  "email": "urgencias@especialidadesmedicas.mx",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Carretera Nacional Km 265",
-    "addressLocality": "Monterrey",
-    "addressRegion": "N.L.",
-    "postalCode": "64988",
-    "addressCountry": "MX"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 25.5670,
-    "longitude": -100.2450
-  },
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": [
-      "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
-    ],
-    "opens": "00:00",
-    "closes": "23:59"
-  }
+  ...emergencySchema(absUrl("/urgencias"), "Urgencias 24 Horas Centro de Especialidades Médicas Sur"),
 };
 ---
 

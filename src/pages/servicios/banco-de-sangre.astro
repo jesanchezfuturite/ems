@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { orgRef, absUrl } from '../../lib/organization';
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -7,16 +8,12 @@ const jsonLd = {
     {
       "@type": "Service",
       "name": "Banco de Sangre",
-      "provider": {
-        "@type": "MedicalBusiness",
-        "name": "Centro Médico en Monterrey",
-        "url": "https://midominio.com"
-      },
+      "provider": orgRef,
       "description": "Servicio de banco de sangre disponible 24/7. Donación segura con los más altos estándares médicos y tecnología de vanguardia en Monterrey.",
       "areaServed": "Monterrey, Nuevo León",
       "availableChannel": {
         "@type": "ServiceChannel",
-        "serviceUrl": "https://midominio.com/servicios/banco-de-sangre",
+        "serviceUrl": absUrl("/servicios/banco-de-sangre"),
         "providesService": {
           "@type": "MedicalSpecialty",
           "name": "Hematology"

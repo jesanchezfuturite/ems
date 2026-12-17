@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { absUrl } from '../../lib/organization';
 import { doctorPath, searchDoctors } from "../../lib/api";
 
 // Se renderiza bajo demanda y queda en caché (ISR): la sección de intensivistas sale del API.
@@ -25,8 +26,8 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "MedicalWebPage",
-      "@id": "https://midominio.com/servicios/cuidados-intensivos",
-      "url": "https://midominio.com/servicios/cuidados-intensivos",
+      "@id": absUrl("/servicios/cuidados-intensivos"),
+      "url": absUrl("/servicios/cuidados-intensivos"),
       "name": "Unidad de Cuidados Intensivos (UCI) en Monterrey",
       "description": "Atención médica especializada y monitoreo continuo 24/7 para pacientes en estado crítico. Liderazgo en terapia intensiva e infraestructura médica con guardia permanente."
     },
@@ -469,7 +470,7 @@ const jsonLd = {
             
             <ul class="space-y-4">
                <li>
-                  <a href="/servicios/urgencias" class="flex gap-4 p-3 rounded-xl hover:bg-white border border-transparent hover:border-slate-200 hover:shadow-sm transition-all group">
+                  <a href="/servicios/emergencias-medicas" class="flex gap-4 p-3 rounded-xl hover:bg-white border border-transparent hover:border-slate-200 hover:shadow-sm transition-all group">
                      <span class="w-10 h-10 bg-red-50 text-red-500 rounded-lg flex justify-center items-center flex-shrink-0 group-hover:bg-red-500 group-hover:text-white transition-colors"><i class="ph ph-ambulance text-xl"></i></span>
                      <div>
                         <strong class="block text-slate-800 text-sm group-hover:text-red-500 transition-colors">Urgencias y Trauma</strong>

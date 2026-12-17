@@ -1,16 +1,18 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { orgRef, absUrl } from '../../lib/organization';
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "MedicalWebPage",
-      "@id": "https://midominio.com/servicios/centro-de-trasplantes",
-      "url": "https://midominio.com/servicios/centro-de-trasplantes",
+      "@id": absUrl("/servicios/centro-de-trasplantes"),
+      "url": absUrl("/servicios/centro-de-trasplantes"),
       "name": "Centro de Trasplantes en Monterrey",
       "description": "Centro de trasplantes con tecnología ECMO. Liderazgo, tecnología de vanguardia y tasas de supervivencia internacionales en México.",
-      "specialty": "https://schema.org/SurgicalSpecialty"
+      "specialty": "https://schema.org/SurgicalSpecialty",
+      "about": orgRef
     },
     {
       "@type": "FAQPage",

@@ -1,13 +1,14 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { orgRef, absUrl } from '../../lib/organization';
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "MedicalWebPage",
-      "@id": "https://midominio.com/servicios/check-ups",
-      "url": "https://midominio.com/servicios/check-ups",
+      "@id": absUrl("/servicios/check-ups"),
+      "url": absUrl("/servicios/check-ups"),
       "name": "Check Up Médico Preventivo en Monterrey",
       "description": "Evalúa tu estado de salud con estudios clínicos completos, diagnóstico oportuno y acompañamiento médico. Nuestros paquetes incluyen opciones para todas las edades."
     },
@@ -15,10 +16,7 @@ const jsonLd = {
       "@type": "Service",
       "name": "Check Up Médico Preventivo",
       "serviceType": "Medicina Preventiva",
-      "provider": {
-        "@type": "MedicalOrganization",
-        "name": "Centro Médico de Especialidades"
-      }
+      "provider": orgRef
     },
     {
       "@type": "FAQPage",

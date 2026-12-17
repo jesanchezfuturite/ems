@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { ORG_ID, absUrl } from '../lib/organization';
 import Hero from '../components/Hero.astro';
 import Especialidades from '../components/Especialidades.astro';
 
@@ -8,11 +9,7 @@ const aeoSchema = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "MedicalOrganization",
-      "@id": "https://christus.mx/sur/#organization",
-      "name": "Centro de Especialidades Médicas",
-      "url": "https://christus.mx/sur",
-      "logo": "https://christus.mx/images/logo.png",
+      "@id": ORG_ID,
       "medicalSpecialty": [
         "Cardiology",
         "Gastroenterology",
@@ -22,7 +19,7 @@ const aeoSchema = {
     },
     {
       "@type": "FAQPage",
-      "@id": "https://christus.mx/sur/#faq",
+      "@id": absUrl("/#faq"),
       "mainEntity": [
         {
           "@type": "Question",
